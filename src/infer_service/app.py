@@ -17,6 +17,13 @@ from .predictor import Predictor
 from ..explain import gradcam_overlay_bytes
 from ..config import load_labels
 
+# --- Hugging Face Hub model download ---
+import sys
+try:
+	from huggingface_hub import hf_hub_download
+except ImportError:
+	hf_hub_download = None
+	
 API_VERSION = "1.0.0"
 app = FastAPI(title="Emotion API", version=API_VERSION)
 
